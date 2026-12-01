@@ -31,8 +31,8 @@ Standard example:
 
 ```handlebars
 <Tree @model={{this.tree}} as |node|>
-  <node.Toggle />
-  <node.Checkbox />
+  <node.Toggle @model={{node.model}} @toggleExpand={{node.toggleExpand}} />
+  <node.Checkbox @model={{node.model}} @toggleCheck={{node.toggleCheck}} />
   {{node.model.name}}
 </Tree>
 ```
@@ -104,7 +104,7 @@ Accepts: `boolean`
 ```
 
 Displays a checkbox for each node, reflecting `model.isChecked`.
-In the block form, render `<node.Checkbox />` instead, since `checkable` has no effect there.
+In the block form, render `<node.Checkbox @model={{node.model}} @toggleCheck={{node.toggleCheck}} />` instead, since `checkable` has no effect there.
 
 #### chosenId
 
@@ -167,8 +167,10 @@ You may optionally pass a block to the `Tree` component to render each node area
 The block receives a `node` object with:
 
 - `model`: the node
-- `Toggle`: the expand/collapse toggle, ready to render as `<node.Toggle />`
-- `Checkbox`: the checkbox, ready to render as `<node.Checkbox />`
+- `Toggle`: the expand/collapse toggle component. Render it with the node's model and actions:
+  `<node.Toggle @model={{node.model}} @toggleExpand={{node.toggleExpand}} />`
+- `Checkbox`: the checkbox component. Render it with the node's model and actions:
+  `<node.Checkbox @model={{node.model}} @toggleCheck={{node.toggleCheck}} />`
 - `toggleExpand`: the action to expand or collapse the node, for your own controls
 - `toggleCheck`: the action to check or uncheck the node, for your own controls
 
@@ -212,7 +214,7 @@ render the toggle, so pass the icon blocks to `node.Toggle` instead:
 
 ```handlebars
 <Tree @model={{this.tree}} as |node|>
-  <node.Toggle>
+  <node.Toggle @model={{node.model}} @toggleExpand={{node.toggleExpand}}>
     <:expandedIcon><MyExpandedIcon /></:expandedIcon>
     <:collapsedIcon><MyCollapsedIcon /></:collapsedIcon>
   </node.Toggle>

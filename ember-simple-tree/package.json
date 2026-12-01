@@ -52,7 +52,7 @@
     "@babel/core": "^7.29.13",
     "@babel/eslint-parser": "^7.29.13",
     "@babel/runtime": "^7.29.14",
-    "@embroider/addon-dev": "^8.5.0",
+    "@embroider/addon-dev": "^8.6.0",
     "@eslint/js": "^9.39.5",
     "@rollup/plugin-babel": "^7.1.0",
     "babel-plugin-ember-template-compilation": "^4.0.1",

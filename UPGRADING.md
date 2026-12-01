@@ -1,5 +1,39 @@
 # Upgrading
 
+## from 0.10.x to 0.11.x
+
+### Breaking changes
+
+**`node.Toggle` and `node.Checkbox` take arguments:** in the block form of `Tree`. These
+components no longer use default actions, so one must pass the node's model and actions directly.
+Using plain `<node.Toggle />` or `<node.Checkbox />` no longer works.
+
+```handlebars
+{{! Before }}
+<Tree @model={{this.tree}} as |node|>
+  <node.Toggle />
+  <node.Checkbox />
+  {{node.model.name}}
+</Tree>
+
+{{! After }}
+<Tree @model={{this.tree}} as |node|>
+  <node.Toggle @model={{node.model}} @toggleExpand={{node.toggleExpand}} />
+  <node.Checkbox @model={{node.model}} @toggleCheck={{node.toggleCheck}} />
+  {{node.model.name}}
+</Tree>
+```
+
+Example of using a custom icon:
+
+```handlebars
+<Tree @model={{this.tree}} as |node|>
+  <node.Toggle @model={{node.model}} @toggleExpand={{node.toggleExpand}}>
+    <:expandedIcon><MyExpandedIcon /></:expandedIcon>
+  </node.Toggle>
+</Tree>
+```
+
 ## from 0.9.x to 0.10.0
 
 ### Breaking changes

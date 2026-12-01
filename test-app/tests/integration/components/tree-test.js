@@ -226,8 +226,8 @@ module('Integration | Component | tree', function (hooks) {
 
     await render(hbs`
       <Tree @checkable={{true}} @model={{this.tree}} as |node|>
-        <node.Toggle />
-        <node.Checkbox />
+        <node.Toggle @model={{node.model}} @toggleExpand={{node.toggleExpand}} />
+        <node.Checkbox @model={{node.model}} @toggleCheck={{node.toggleCheck}} />
         <span class="tree-label">{{node.model.name}}</span>
       </Tree>
     `);
@@ -610,7 +610,7 @@ module('Integration | Component | tree', function (hooks) {
 
       await render(hbs`
         <Tree @model={{this.tree}} as |node|>
-          <node.Toggle />
+          <node.Toggle @model={{node.model}} @toggleExpand={{node.toggleExpand}} />
         </Tree>
       `);
 
@@ -624,7 +624,7 @@ module('Integration | Component | tree', function (hooks) {
 
       await render(hbs`
         <Tree @model={{this.tree}} @onSelect={{this.onSelect}} as |node|>
-          <node.Toggle />
+          <node.Toggle @model={{node.model}} @toggleExpand={{node.toggleExpand}} />
           <span class="tree-label">{{node.model.name}}</span>
         </Tree>
       `);
@@ -649,7 +649,7 @@ module('Integration | Component | tree', function (hooks) {
 
       await render(hbs`
         <Tree @model={{this.tree}} @onCheck={{this.onCheck}} @onSelect={{this.onSelect}} as |node|>
-          <node.Checkbox />
+          <node.Checkbox @model={{node.model}} @toggleCheck={{node.toggleCheck}} />
         </Tree>
       `);
 
@@ -672,7 +672,7 @@ module('Integration | Component | tree', function (hooks) {
 
       await render(hbs`
         <Tree @model={{this.tree}} @recursiveCheck={{true}} @expandDepth={{-1}} as |node|>
-          <node.Checkbox />
+          <node.Checkbox @model={{node.model}} @toggleCheck={{node.toggleCheck}} />
         </Tree>
       `);
 
@@ -707,7 +707,7 @@ module('Integration | Component | tree', function (hooks) {
       await render(hbs`
         <Tree @model={{this.tree}}>
           <:default as |node|>
-            <node.Toggle />
+            <node.Toggle @model={{node.model}} @toggleExpand={{node.toggleExpand}} />
             <span class="tree-label">{{node.model.name}}</span>
           </:default>
         </Tree>
@@ -722,7 +722,7 @@ module('Integration | Component | tree', function (hooks) {
 
       await render(hbs`
         <Tree @model={{this.tree}} as |node|>
-          <node.Toggle>
+          <node.Toggle @model={{node.model}} @toggleExpand={{node.toggleExpand}}>
             <:expandedIcon><ExpandedIcon /></:expandedIcon>
             <:collapsedIcon><CollapsedIcon /></:collapsedIcon>
           </node.Toggle>
