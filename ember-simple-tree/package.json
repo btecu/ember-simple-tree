@@ -1,6 +1,6 @@
 {
   "name": "ember-simple-tree",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Lightweight, composable tree component for Ember",
   "keywords": [
     "ember-addon",
