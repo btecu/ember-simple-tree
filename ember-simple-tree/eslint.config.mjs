@@ -65,7 +65,6 @@ export default [
   {
     files: ['**/*.gjs'],
     languageOptions: {
-      parser: babelParser,
       parserOptions: {
         ...esmParserOptions,
         requireConfigFile: true,

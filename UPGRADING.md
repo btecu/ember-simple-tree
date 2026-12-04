@@ -1,5 +1,25 @@
 # Upgrading
 
+## from 0.10.x to 0.11.0
+
+### Breaking changes
+
+**`TreeChildren` removed:** `TreeBranch` now renders its nodes itself. If you rendered
+`TreeChildren` yourself, render `TreeBranch` with a list of nodes instead.
+
+**App components no longer replace the tree's own:** a component named `TreeBranch`,
+`TreeNode`, `TreeToggle` or `TreeCheckbox` in your app is no longer used inside the tree.
+To render your own toggle or checkbox, use the block form of `Tree`.
+
+**Root import removed:** `import 'ember-simple-tree'` no longer resolves.
+It was an empty module.
+
+### Fixes
+
+**Embroider:** builds with static component resolution no longer fail with
+`Unsafe dynamic component: this.Toggle`, or warn that `default` is not exported
+by `ember-simple-tree/utils/tree`.
+
 ## from 0.9.x to 0.10.0
 
 ### Breaking changes
@@ -63,8 +83,6 @@ Custom icons go on `node.Toggle`, since the icon blocks on `Tree` only apply whe
   <span class="tree-label">{{node.model.name}}</span>
 </Tree>
 ```
-
-### Fixes
 
 ## from 0.5.x to 0.6.0
 
