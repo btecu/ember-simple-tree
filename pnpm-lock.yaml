@@ -266,6 +266,9 @@ importers:
       '@embroider/macros':
         specifier: ^1.21.4
         version: 1.21.4(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1)
+      '@embroider/test-setup':
+        specifier: ^4.0.0
+        version: 4.0.0
       '@eslint/js':
         specifier: ^9.39.5
         version: 9.39.5
@@ -1091,6 +1094,21 @@ packages:
   '@embroider/shared-internals@3.2.1':
     resolution: {integrity: sha512-ZHTVF1Md6HiPPdpi5ESU5JlG2m4HRXIVebCka6BoMIfzyPlSjgYmpflv6Cmiq9UUyhe+/3LTMdx53vAV7O9g2Q==}
     engines: {node: 12.* || 14.* || >= 16}
+
+  '@embroider/test-setup@4.0.0':
+    resolution: {integrity: sha512-1S3Ebk0CEh3XDqD93AWSwQZBCk+oGv03gtkaGgdgyXGIR7jrVyDgEnEuslN/hJ0cuU8TqhiXrzHMw7bJwIGhWw==}
+    engines: {node: 12.* || 14.* || >= 16}
+    peerDependencies:
+      '@embroider/compat': ^3.4.8
+      '@embroider/core': ^3.4.8
+      '@embroider/webpack': ^4.0.0
+    peerDependenciesMeta:
+      '@embroider/compat':
+        optional: true
+      '@embroider/core':
+        optional: true
+      '@embroider/webpack':
+        optional: true
 
   '@emnapi/core@1.10.0':
     resolution: {integrity: sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==}
@@ -7005,6 +7023,11 @@ snapshots:
       typescript-memoize: 1.1.1
     transitivePeerDependencies:
       - supports-color
+
+  '@embroider/test-setup@4.0.0':
+    dependencies:
+      lodash: 4.18.1
+      resolve: 1.22.14
 
   '@emnapi/core@1.10.0':
     dependencies:

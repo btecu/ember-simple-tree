@@ -1,12 +1,11 @@
 import Component from '@glimmer/component';
+import { concat, hash } from '@ember/helper';
+import { on } from '@ember/modifier';
 import { action, set, setProperties } from '@ember/object';
-import TreeCheckbox from './tree-checkbox.js';
-import TreeToggle from './tree-toggle.js';
+import TreeCheckbox from './tree-checkbox.gjs';
+import TreeToggle from './tree-toggle.gjs';
 
-export default class TreeNodeComponent extends Component {
-  Checkbox = TreeCheckbox;
-  Toggle = TreeToggle;
-
+export default class TreeNode extends Component {
   get isChosen() {
     return this.args.model.id === this.args.chosenId;
   }
@@ -80,15 +79,53 @@ export default class TreeNodeComponent extends Component {
   }
 
   setChildCheckboxesRecursively(node, isChecked) {
-    if (node.children.length) {
-      for (let child of node.children) {
-        setProperties(child, {
-          isChecked,
-          isIndeterminate: false,
-        });
+    for (let child of node.children) {
+      setProperties(child, {
+        isChecked,
+        isIndeterminate: false,
+      });
 
-        this.setChildCheckboxesRecursively(child, isChecked);
-      }
+      this.setChildCheckboxesRecursively(child, isChecked);
     }
   }
+
+  <template>
+    <div
+      class={{concat
+        (if @model.isDisabled "tree-disabled ")
+        (if @model.isSelected "tree-highlight ")
+        (if this.isChosen "tree-chosen ")
+        (if @model.children.length "tree-children")
+      }}
+      role="button"
+      {{on "click" this.click}}
+      {{on "contextmenu" this.contextMenu}}
+      {{on "mouseenter" this.mouseEnter}}
+      {{on "mouseleave" this.mouseLeave}}
+    >
+      {{#if (has-block)}}
+        {{yield
+          (hash
+            model=@model
+            toggleExpand=this.toggleExpand
+            toggleCheck=this.toggleCheck
+            Toggle=(component TreeToggle model=@model toggleExpand=this.toggleExpand)
+            Checkbox=(component TreeCheckbox model=@model toggleCheck=this.toggleCheck)
+          )
+        }}
+      {{else}}
+        <TreeToggle role="presentation" @model={{@model}} @toggleExpand={{this.toggleExpand}}>
+          <:expandedIcon>{{yield to="expandedIcon"}}</:expandedIcon>
+          <:collapsedIcon>{{yield to="collapsedIcon"}}</:collapsedIcon>
+        </TreeToggle>
+
+        {{#if @checkable}}
+          <TreeCheckbox role="presentation" @model={{@model}} @toggleCheck={{this.toggleCheck}} />
+        {{/if}}
+        <span class="tree-label">
+          {{@model.name}}
+        </span>
+      {{/if}}
+    </div>
+  </template>
 }

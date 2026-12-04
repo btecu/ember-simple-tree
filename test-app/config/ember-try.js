@@ -1,6 +1,7 @@
 'use strict';
 
 const getChannelURL = require('ember-source-channel-url');
+const { embroiderOptimized } = require('@embroider/test-setup');
 
 module.exports = async function () {
   return {
@@ -46,6 +47,15 @@ module.exports = async function () {
           },
         },
       },
+      // Builds with static component resolution, which rejects templates Embroider
+      // cannot analyze. Pinned to the LTS because Embroider 3 does not support Ember 7.
+      embroiderOptimized({
+        npm: {
+          devDependencies: {
+            'ember-source': '~6.12.0',
+          },
+        },
+      }),
     ],
   };
 };

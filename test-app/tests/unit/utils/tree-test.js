@@ -1,5 +1,6 @@
 import { buildTree, getAncestors, getDescendents, getParent } from 'ember-simple-tree/utils/tree';
 import { module, test } from 'qunit';
+import * as appUtils from 'test-app/utils/tree';
 
 // Root (1) > First (2), Second (3) > Grand Child (4), and Other (5)
 function records() {
@@ -190,6 +191,15 @@ module('Unit | Utility | tree', function () {
       let tree = buildTree(records());
 
       assert.strictEqual(getParent(tree, tree.at(0)), undefined);
+    });
+  });
+
+  module('app re-export', function () {
+    test('the app can import the same functions', function (assert) {
+      assert.strictEqual(appUtils.buildTree, buildTree);
+      assert.strictEqual(appUtils.getAncestors, getAncestors);
+      assert.strictEqual(appUtils.getDescendents, getDescendents);
+      assert.strictEqual(appUtils.getParent, getParent);
     });
   });
 });
