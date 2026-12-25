@@ -4,8 +4,8 @@ Lightweight, composable tree component for Ember.
 
 ## Compatibility
 
-- Ember.js v6.8 or above
-- Ember CLI v6.8 or above
+- Ember.js v6.12 or above
+- Ember CLI v6.12 or above
 - Node.js v22 or above
 
 Supported versions follow the active Ember LTS releases.
