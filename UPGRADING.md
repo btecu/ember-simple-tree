@@ -1,5 +1,11 @@
 # Upgrading
 
+## from 0.11.x to 0.12.0
+
+### Breaking changes
+
+**Requirements:** Ember.js v6.12 and Ember CLI v6.12 or above are required.
+
 ## from 0.10.x to 0.11.0
 
 ### Breaking changes
