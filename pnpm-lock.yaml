@@ -1399,8 +1399,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@isaacs/nonrecursive-glob-match@1.1.10':
-    resolution: {integrity: sha512-pQMvZGBgtTvvolXXMI9LP5wlvBWgSXYV9tsjn46E7oh6+LSm+xKCLwBEGblk6XUlyjcbKd1m4khoIwaiMCXs+w==}
+  '@isaacs/nonrecursive-glob-match@1.1.14':
+    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -4425,8 +4425,8 @@ packages:
     peerDependencies:
       webpack: ^5.0.0
 
-  minimatch@11.0.22:
-    resolution: {integrity: sha512-1/hfIjxy9W/DwrhEJSixQiEok82IMlLFK8Wsov3AkQrDz4nYD2jkRhSApxw0enJAodDGUf6Z14aS0IFj5f9SxA==}
+  minimatch@11.0.31:
+    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -6864,7 +6864,7 @@ snapshots:
       lodash: 4.18.1
       markdown-it: 14.4.0
       markdown-it-terminal: 0.4.0(markdown-it@14.4.0)
-      minimatch: 11.0.22
+      minimatch: 11.0.31
       promise.hash.helper: 1.0.8
       quick-temp: 0.1.9
       silent-error: 1.1.1(supports-color@8.1.1)
@@ -7273,7 +7273,7 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@isaacs/nonrecursive-glob-match@1.1.10': {}
+  '@isaacs/nonrecursive-glob-match@1.1.14': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -8831,7 +8831,7 @@ snapshots:
     dependencies:
       '@one-ini/wasm': 0.2.1
       commander: 14.0.3
-      minimatch: 11.0.22
+      minimatch: 11.0.31
       semver: 7.8.6
 
   ee-first@1.1.1: {}
@@ -9082,7 +9082,7 @@ snapshots:
       lodash: 4.18.1
       markdown-it: 14.4.0
       markdown-it-terminal: 0.4.0(markdown-it@14.4.0)
-      minimatch: 11.0.22
+      minimatch: 11.0.31
       morgan: 1.12.1(supports-color@8.1.1)
       nopt: 3.0.6
       npm-package-arg: 13.0.2
@@ -10076,7 +10076,7 @@ snapshots:
 
   glob@15.0.10:
     dependencies:
-      minimatch: 11.0.22
+      minimatch: 11.0.31
       path-scurry: 4.1.5
 
   glob@5.0.15:
@@ -10841,9 +10841,9 @@ snapshots:
       tapable: 2.3.6
       webpack: 5.114.3(clean-css@5.3.3)(postcss@8.5.35)(uglify-js@3.19.3)
 
-  minimatch@11.0.22:
+  minimatch@11.0.31:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.10
+      '@isaacs/nonrecursive-glob-match': 1.1.14
       brace-expansion: 5.1.6
 
   minimatch@3.1.5:
@@ -12075,7 +12075,7 @@ snapshots:
       httpxy: 0.5.6
       js-yaml: 5.6.1
       lodash: 4.18.1
-      minimatch: 11.0.22
+      minimatch: 11.0.31
       mustache: 4.2.0
       proc-log: 6.1.0
       rimraf: 6.1.6
@@ -12389,7 +12389,7 @@ snapshots:
     dependencies:
       ensure-posix-path: 1.1.1
       matcher-collection: 2.0.1
-      minimatch: 11.0.22
+      minimatch: 11.0.31
 
   walker@1.0.8:
     dependencies:
